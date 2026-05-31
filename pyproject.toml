@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transcription-pipeline"
+version = "0.1.0"
+description = "A simple transcription pipeline with pluggable speech-to-text providers."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Transcription Pipeline Candidate" }]
+dependencies = [
+  "fastapi>=0.111,<1",
+  "python-magic>=0.4.27,<1",
+  "python-multipart>=0.0.9,<1",
+  "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+whisper = ["openai-whisper>=20231117"]
+dev = ["pytest>=8,<9", "ruff>=0.5,<1"]
+
+[project.scripts]
+transcription-api = "transcription_pipeline.api:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
